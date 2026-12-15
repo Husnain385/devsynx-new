@@ -1,5 +1,15 @@
 # AWS deployment
 
+## GitHub Actions OIDC
+
+The deployment workflow assumes the `GitHubDevSynxDeployRole` IAM role using GitHub's OIDC provider. Its trust policy must allow audience `sts.amazonaws.com` and the workflow's current subject:
+
+```text
+repo:Husnain385@135443740/devsynx-new@1497526431:ref:refs/heads/main
+```
+
+Set the `token.actions.githubusercontent.com:aud` and `token.actions.githubusercontent.com:sub` conditions in the role's trust policy to those values, while retaining the GitHub OIDC provider as the federated principal. GitHub now uses immutable owner and repository IDs in the subject for this repository; a trust policy that only matches `repo:Husnain385/devsynx-new:ref:refs/heads/main` will reject the workflow. The IDs above come from the failed run's OIDC claims. If the repository or owner changes, check the workflow's current `sub` claim and update the trust policy accordingly.
+
 ## EC2 with MySQL or RDS
 
 1. Install Node.js, Python 3, and MySQL client support on the EC2 instance.
