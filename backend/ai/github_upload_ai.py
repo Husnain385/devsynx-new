@@ -16,15 +16,27 @@ STOPWORDS = {
 
 USER_AGENT = "DevSynx-GitHub-Upload-Agent"
 AI_MATCH_THRESHOLD = 60
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+FALLBACK_GEMINI_MODELS = (
+    "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gemini-4-carbon",
+)
 
 
 def configured_gemini_models():
     configured_models = os.environ.get("GEMINI_MODELS", "").split(",")
     models = [model.strip() for model in configured_models if model.strip()]
-    if models:
-        return models
-    return [os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()]
+    if not models:
+        models = [os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()]
+    for fallback_model in (DEFAULT_GEMINI_MODEL, *FALLBACK_GEMINI_MODELS):
+        if fallback_model not in models:
+            models.append(fallback_model)
+    return models
 
 
 def tokenize(text):
@@ -236,7 +248,18 @@ def analyze_upload(payload):
         payload.get("github_file_path") or "", org, repo
     )
     repo = repo_from_file_url or repo
-    token = payload.get("github_token") or os.environ.get("GITHUB_TOKEN") or ""
+    token_candidates = payload.get("github_tokens") or [
+        payload.get("github_token") or os.environ.get("GITHUB_TOKEN") or ""
+    ]
+    if isinstance(token_candidates, str):
+        token_candidates = [token_candidates]
+    token_candidates = list(dict.fromkeys(
+        token.strip()
+        for token in token_candidates
+        if isinstance(token, str) and token.strip()
+    ))
+    if not token_candidates:
+        token_candidates = [""]
     task_id = payload.get("task_id")
 
     if not org and not repo:
@@ -301,9 +324,51 @@ def analyze_upload(payload):
         )
         if file_ref:
             contents_url += "?" + urllib.parse.urlencode({"ref": file_ref})
-        contents, contents_error = github_get(contents_url, token)
-        if contents_error:
+        auth_rejected = False
+        contents = None
+        contents_error = None
+        for token in token_candidates:
+            contents, contents_error = github_get(contents_url, token)
+            if not contents_error:
+                break
             errors.append(contents_error)
+            if contents_error.startswith("GitHub API 401:"):
+                auth_rejected = True
+                continue
+            break
+
+        if not contents and auth_rejected:
+            contents, contents_error = github_get(contents_url, "")
+            if contents_error:
+                errors.append(contents_error)
+
+        if contents_error:
+            if auth_rejected:
+                reason = (
+                    "GitHub rejected the configured token(s) with HTTP 401. "
+                    "Set a valid GitHub personal access token with Contents: Read-only "
+                    "access in backend/.env or manager settings. A Gemini API key cannot "
+                    "authenticate with GitHub."
+                )
+            else:
+                reason = (
+                    f'Could not verify file "{file_path}" in the GitHub repository '
+                    f"({full_repo}). " + "; ".join(errors)[:400]
+                )
+            return {
+                "uploaded": False,
+                "confidence": 0,
+                "reason": reason,
+                "error_type": "api_error",
+                "github_org": org,
+                "github_repo": repo,
+                "github_file_path": file_path,
+                "search_scope": build_scope(org, repo),
+                "keywords": tokens[:6],
+                "matches": [],
+                "evidence_url": None,
+                "api_errors": errors,
+            }
         elif contents and contents.get("type") == "file":
             try:
                 code = base64.b64decode(contents.get("content") or "").decode("utf-8")

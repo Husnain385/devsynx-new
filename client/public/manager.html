@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="./api-config.js"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2345,7 +2346,7 @@
 
             const fetchProjects = async () => {
                 try {
-                    const response = await fetch('/api/projects');
+                    const response = await apiFetch('/api/projects');
                     const data = await response.json();
                     console.log('Projects response:', data);
                     let projectsArray = [];
@@ -2365,7 +2366,7 @@
 
             const fetchDevelopers = async () => {
                 try {
-                    const response = await fetch('/api/developers');
+                    const response = await apiFetch('/api/developers');
                     const data = await response.json();
                     console.log('Developers response:', data);
                     let developersArray = [];
@@ -2385,7 +2386,7 @@
 
             const fetchTeamHeads = async () => {
                 try {
-                    const response = await fetch('/api/team-heads');
+                    const response = await apiFetch('/api/team-heads');
                     const data = await response.json();
                     console.log('Team Heads response:', data);
                     let teamHeadsArray = [];
@@ -2405,7 +2406,7 @@
 
             const fetchTeams = async () => {
                 try {
-                    const response = await fetch('/api/teams');
+                    const response = await apiFetch('/api/teams');
                     const data = await response.json();
                     setTeams(Array.isArray(data) ? data : []);
                 } catch (err) {
@@ -2416,7 +2417,7 @@
 
             const fetchTasks = async () => {
                 try {
-                    const response = await fetch('/api/tasks');
+                    const response = await apiFetch('/api/tasks');
                     const data = await response.json();
                     console.log('Tasks response:', data);
                     let tasksArray = [];
@@ -2438,7 +2439,7 @@
 
             const fetchTeamMembers = async () => {
                 try {
-                    const response = await fetch('/api/team-members');
+                    const response = await apiFetch('/api/team-members');
                     const data = await response.json();
                     console.log('Team members response:', data);
                     let membersDict = {};
@@ -2826,7 +2827,7 @@
                 if (window.confirm(`Are you sure you want to delete team "${teamName}"?`)) {
                     setDeletingTeamId(teamId);
                     try {
-                        const response = await fetch(`/api/teams/${teamId}`, {
+                        const response = await apiFetch(`/api/teams/${teamId}`, {
                             method: 'DELETE',
                             headers: { 'Content-Type': 'application/json' }
                         });
@@ -2854,7 +2855,7 @@
                 if (window.confirm(`Are you sure you want to delete project "${projectName}"? This will also delete all associated teams.`)) {
                     setDeletingProjectId(projectId);
                     try {
-                        const response = await fetch(`/api/projects/${projectId}`, {
+                        const response = await apiFetch(`/api/projects/${projectId}`, {
                             method: 'DELETE',
                             headers: { 'Content-Type': 'application/json' }
                         });
@@ -2908,7 +2909,7 @@
 
                 setUpdatingProjectId(editingProjectId);
                 try {
-                    const response = await fetch(`/api/projects/${editingProjectId}`, {
+                    const response = await apiFetch(`/api/projects/${editingProjectId}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -2999,7 +3000,7 @@
                     };
                     console.log('📦 Payload:', JSON.stringify(payload));
                     
-                    const response = await fetch(`/api/teams/${editingTeamId}`, {
+                    const response = await apiFetch(`/api/teams/${editingTeamId}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
@@ -3503,7 +3504,7 @@
             const fetchTeams = async () => {
                 setLoadingTeams(true);
                 try {
-                    const response = await fetch('/api/teams');
+                    const response = await apiFetch('/api/teams');
                     const data = await response.json();
                     setTeams(Array.isArray(data) ? data : []);
                 } catch (err) {
@@ -3539,7 +3540,7 @@
                 setMessage('');
 
                 try {
-                    const response = await fetch('/api/create-team', {
+                    const response = await apiFetch('/api/create-team', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(formData)
@@ -3565,7 +3566,7 @@
             const handleDeleteTeam = async (teamId, teamName) => {
                 if (window.confirm(`Are you sure you want to delete team "${teamName}"?`)) {
                     try {
-                        const response = await fetch(`/api/teams/${teamId}`, {
+                        const response = await apiFetch(`/api/teams/${teamId}`, {
                             method: 'DELETE',
                             headers: { 'Content-Type': 'application/json' }
                         });
@@ -3726,7 +3727,7 @@
 
             useEffect(() => {
                 const manager = JSON.parse(localStorage.getItem('user') || '{}');
-                fetch(`/api/github-settings?manager_email=${encodeURIComponent(manager.email || '')}`)
+                apiFetch(`/api/github-settings?manager_email=${encodeURIComponent(manager.email || '')}`)
                     .then(async response => {
                         const data = await response.json();
                         if (!response.ok) throw new Error(data.error || 'Unable to load GitHub settings');
@@ -3749,7 +3750,7 @@
                 setMessage('');
                 setError('');
                 try {
-                    const response = await fetch('/api/github-settings', {
+                    const response = await apiFetch('/api/github-settings', {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ ...formData, manager_email: manager.email })
@@ -3827,7 +3828,7 @@
             const fetchProjects = async () => {
                 setLoadingProjects(true);
                 try {
-                    const response = await fetch('/api/projects');
+                    const response = await apiFetch('/api/projects');
                     const data = await response.json();
                     setProjects(Array.isArray(data) ? data : []);
                 } catch (err) {
@@ -3840,7 +3841,7 @@
             const fetchClients = async () => {
                 setLoadingClients(true);
                 try {
-                    const response = await fetch('/api/clients');
+                    const response = await apiFetch('/api/clients');
                     const data = await response.json();
                     setClients(Array.isArray(data.clients) ? data.clients : []);
                 } catch (err) {
@@ -3874,7 +3875,7 @@
                 console.log('📤 Submitting form data:', formData);
 
                 try {
-                    const response = await fetch('/api/create-project', {
+                    const response = await apiFetch('/api/create-project', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(formData)
@@ -3901,7 +3902,7 @@
             const handleDeleteProject = async (projectId, projectName) => {
                 if (window.confirm(`Are you sure you want to delete project "${projectName}"? This will also delete all teams in this project.`)) {
                     try {
-                        const response = await fetch(`/api/projects/${projectId}`, {
+                        const response = await apiFetch(`/api/projects/${projectId}`, {
                             method: 'DELETE',
                             headers: { 'Content-Type': 'application/json' }
                         });

@@ -4,7 +4,7 @@ const PROJECTS_API = {
   // Get all projects
   async getProjects() {
     try {
-      const response = await fetch('/api/projects');
+      const response = await apiFetch('/api/projects');
       const data = await response.json();
       return Array.isArray(data) ? data : [];
     } catch (err) {
@@ -16,7 +16,7 @@ const PROJECTS_API = {
   // Create a new project
   async createProject(projectData) {
     try {
-      const response = await fetch('/api/create-project', {
+      const response = await apiFetch('/api/create-project', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(projectData)
@@ -31,7 +31,7 @@ const PROJECTS_API = {
   // Delete a project
   async deleteProject(projectId) {
     try {
-      const response = await fetch(`/api/projects/${projectId}`, {
+      const response = await apiFetch(`/api/projects/${projectId}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
       });

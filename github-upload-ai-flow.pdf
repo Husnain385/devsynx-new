@@ -1,0 +1,102 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 5471 >>
+stream
+BT /F2 8 Tf 0.320 0.430 0.560 rg 1 0 0 1 48 808 Tm (DEVSYNX  /  GITHUB UPLOAD VERIFICATION) Tj ET
+0.82 0.86 0.90 RG 48 797 m 547 797 l S
+BT /F2 21 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 760 Tm (How GitHub Upload Verification Works) Tj ET
+BT /F1 9.5 Tf 0.350 0.400 0.470 rg 1 0 0 1 48 739 Tm (End-to-end flow: setup, file retrieval, AI assessment, and task status) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 706 Tm (1. Repository configuration) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 688 Tm (A manager saves the company GitHub organization, repository, and optionally an access token from) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 675 Tm (the manager dashboard. The backend stores these settings in its database; the token is not sent) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 662 Tm (back to the browser. During verification, project-specific organization/repository values take) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 649 Tm (priority over company settings. Backend environment variables can provide fallback values. A) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 636 Tm (GitHub token is used when configured, which is needed for private repositories.) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 611 Tm (2. Task setup) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 593 Tm (When creating a task, the task-division form collects a repository-relative GitHub file path, for) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 580 Tm (example src/components/Feature.jsx. The backend stores this path with the task, together with its) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 567 Tm (name and description. The exact path is required because the checker fetches and assesses that) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 554 Tm (file; it does not inspect the whole repository.) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 529 Tm (3. What triggers a check) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 511 Tm (When a user changes a task status to In Progress or Completed, the browser sends the requested) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 498 Tm (status to the backend. The backend loads the task, its developer details, the project?s GitHub) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 485 Tm (settings, and the saved file path, then launches the Python checker. Other status changes do not) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 472 Tm (trigger this check.) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 447 Tm (4. Fetching the source from GitHub) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 429 Tm (The Python checker calls GitHub?s Contents API for the configured repository and exact file path.) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 416 Tm (If the path is a GitHub blob URL, it extracts the repository, file path, and branch/ref;) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 403 Tm (otherwise, GitHub uses the repository?s default branch. The returned file content is) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 390 Tm (base64-decoded before assessment. Missing files, invalid configuration, or API errors produce a) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 377 Tm (failed check with an explanation.) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 352 Tm (5. Gemini assesses the code) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 334 Tm (The checker sends Gemini the task name, task description, and fetched source code. It asks for a) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 321 Tm (JSON response containing a score from 0 to 100 and a brief reason, and instructs the model to) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 308 Tm (judge behavior rather than keyword overlap. The backend needs a valid GEMINI_API_KEY. It uses) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 295 Tm (configured model settings when present and can try fallback models for certain request or) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 282 Tm (availability errors.) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 257 Tm (6. Result and status behavior) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 239 Tm (A Gemini score of 60 or higher is considered verified. The backend saves the verification flag,) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 226 Tm (explanation, and GitHub evidence link with the task, then returns the result to the browser. A) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 213 Tm (task may be moved to In Progress even if the check fails, but a failed check prevents it from) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 200 Tm (being marked Completed. The UI displays the check result and, when available, a link to the GitHub) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 48 187 Tm (file.) Tj ET
+0.92 0.96 0.99 rg 48 119.0 499 52.0 re f
+0.16 0.46 0.68 RG 48 119.0 499 52.0 re S
+BT /F2 9 Tf 0.100 0.280 0.400 rg 1 0 0 1 58 155 Tm (Important: This feature does not upload or push code to GitHub. Developers push their code) Tj ET
+BT /F2 9 Tf 0.100 0.280 0.400 rg 1 0 0 1 58 143 Tm (separately. DevSynx fetches the specified file and asks Gemini whether that code appears to) Tj ET
+BT /F2 9 Tf 0.100 0.280 0.400 rg 1 0 0 1 58 131 Tm (implement the task.) Tj ET
+BT /F2 12 Tf 0.100 0.220 0.390 rg 1 0 0 1 48 98 Tm (Configuration checklist) Tj ET
+0.82 0.86 0.90 RG 48 42 m 547 42 l S
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1204 >>
+stream
+BT /F2 8 Tf 0.320 0.430 0.560 rg 1 0 0 1 48 808 Tm (DEVSYNX  /  GITHUB UPLOAD VERIFICATION) Tj ET
+0.82 0.86 0.90 RG 48 797 m 547 797 l S
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 57 772 Tm (- Set the company GitHub organization and repository in the manager dashboard \(or configure) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 69 759 Tm (applicable project/environment values\).) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 57 744 Tm (- Configure a valid GitHub token on the backend if the repository is private.) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 57 729 Tm (- Set GEMINI_API_KEY on the backend.) Tj ET
+BT /F1 9.2 Tf 0.170 0.200 0.250 rg 1 0 0 1 57 714 Tm (- Include the exact GitHub file path when creating each task.) Tj ET
+BT /F1 7.6 Tf 0.400 0.440 0.490 rg 1 0 0 1 48 699 Tm (Implementation references: backend/services/githubUploadService.js; backend/ai/github_upload_ai.py;) Tj ET
+BT /F1 7.6 Tf 0.400 0.440 0.490 rg 1 0 0 1 48 689 Tm (backend/services/teamHeadService.js; backend/routes/teamRoutes.js; client/public/task-division.html;) Tj ET
+BT /F1 7.6 Tf 0.400 0.440 0.490 rg 1 0 0 1 48 679 Tm (client/public/developer.html.) Tj ET
+0.82 0.86 0.90 RG 48 42 m 547 42 l S
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000005930 00000 n 
+0000006066 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+7321
+%%EOF

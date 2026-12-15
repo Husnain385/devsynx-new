@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="./api-config.js"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -558,7 +559,7 @@
                 setLoading(true);
 
                 try {
-                    const response = await fetch('/api/auth/login', {
+                    const response = await apiFetch('/api/auth/login', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ email, password })
@@ -637,7 +638,7 @@
                 setLoading(true);
 
                 try {
-                    const response = await fetch('/api/auth/signup', {
+                    const response = await apiFetch('/api/auth/signup', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(formData)
@@ -896,8 +897,8 @@
                 const loadData = async () => {
                     try {
                         const [devRes, projRes] = await Promise.all([
-                            fetch('/api/developers'),
-                            fetch('/api/projects')
+                            apiFetch('/api/developers'),
+                            apiFetch('/api/projects')
                         ]);
 
                         if (devRes.ok && projRes.ok) {
@@ -931,7 +932,7 @@
                 }
 
                 try {
-                    const response = await fetch('/api/create-team', {
+                    const response = await apiFetch('/api/create-team', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(teamData)
@@ -1020,7 +1021,7 @@
                 setLoading(true);
 
                 try {
-                    const response = await fetch('/api/create-project', {
+                    const response = await apiFetch('/api/create-project', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(projectData)
@@ -1320,7 +1321,7 @@
             React.useEffect(() => {
                 const loadClients = async () => {
                     try {
-                        const response = await fetch('/api/clients');
+                        const response = await apiFetch('/api/clients');
                         if (response.ok) {
                             const data = await response.json();
                             setClients(data.clients || []);
@@ -1353,7 +1354,7 @@
                 setSuccess('');
 
                 try {
-                    const response = await fetch('/api/create-project', {
+                    const response = await apiFetch('/api/create-project', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -1484,8 +1485,8 @@
                 const loadData = async () => {
                     try {
                         const [devRes, projRes] = await Promise.all([
-                            fetch('/api/developers'),
-                            fetch('/api/projects')
+                            apiFetch('/api/developers'),
+                            apiFetch('/api/projects')
                         ]);
 
                         if (!devRes.ok || !projRes.ok) {
@@ -1528,7 +1529,7 @@
                 }
 
                 try {
-                    const response = await fetch('/api/create-team', {
+                    const response = await apiFetch('/api/create-team', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(teamData)

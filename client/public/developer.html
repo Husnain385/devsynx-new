@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="./api-config.js"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1883,7 +1884,7 @@
                 console.log('📌 Current Developer Info:', currentDeveloper);
                 
                 // Get all teams
-                const teamsResponse = await fetch('/api/teams');
+                const teamsResponse = await apiFetch('/api/teams');
                 if (!teamsResponse.ok) {
                     throw new Error(`Failed to fetch teams: ${teamsResponse.status}`);
                 }
@@ -1903,7 +1904,7 @@
                         console.log('🔍 Checking team:', team.id, team.team_name);
                         
                         // Get team members
-                        const membersResponse = await fetch(`/api/teams/${team.id}/members`);
+                        const membersResponse = await apiFetch(`/api/teams/${team.id}/members`);
                         if (!membersResponse.ok) {
                             console.warn(`Failed to fetch members for team ${team.id}`);
                             continue;
@@ -1930,7 +1931,7 @@
                             console.log('📌 Added to developerTeams. Total now:', developerTeams.length);
 
                             // Get all tasks for this team
-                            const tasksResponse = await fetch(`/api/teams/${team.id}/tasks`);
+                            const tasksResponse = await apiFetch(`/api/teams/${team.id}/tasks`);
                             if (tasksResponse.ok) {
                                 const teamTasks = await tasksResponse.json();
                                 console.log('📋 Raw tasks for team', team.id, ':', teamTasks);
@@ -2045,7 +2046,7 @@
             let teamHead = null;
             if (teamData && teamData.id) {
                 try {
-                    const membersResponse = await fetch(`/api/teams/${teamData.id}/members`);
+                    const membersResponse = await apiFetch(`/api/teams/${teamData.id}/members`);
                     if (membersResponse.ok) {
                         teamMembers = await membersResponse.json();
                     }
@@ -2220,7 +2221,7 @@
                     checkingToast = showStatusToast('🤖 AI agent is checking the company GitHub account...', '#667eea');
                 }
                 
-                const response = await fetch(`/api/tasks/${taskId}/status`, {
+                const response = await apiFetch(`/api/tasks/${taskId}/status`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus })

@@ -6,7 +6,7 @@ window.TEAMHEAD_API = {
   async getDashboard(email) {
     try {
       console.log('🔄 Fetching dashboard for:', email);
-      const response = await fetch(`/api/teamhead/${email}/dashboard`);
+      const response = await apiFetch(`/api/teamhead/${email}/dashboard`);
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Dashboard API error:', response.status, error);
@@ -25,7 +25,7 @@ window.TEAMHEAD_API = {
   async getTeamMembers(teamId) {
     try {
       console.log('🔄 Fetching team members for team:', teamId);
-      const response = await fetch(`/api/teams/${teamId}/members`);
+      const response = await apiFetch(`/api/teams/${teamId}/members`);
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Team members API error:', response.status, error);
@@ -44,7 +44,7 @@ window.TEAMHEAD_API = {
   async createTask(teamId, developerId, taskName, description, complexity, assignedBy, githubFilePath) {
     try {
       console.log('🔄 Creating task:', taskName);
-      const response = await fetch('/api/tasks/create', {
+      const response = await apiFetch('/api/tasks/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -75,7 +75,7 @@ window.TEAMHEAD_API = {
   async getTeamTasks(teamId) {
     try {
       console.log('🔄 Fetching team tasks for team:', teamId);
-      const response = await fetch(`/api/teams/${teamId}/tasks`);
+      const response = await apiFetch(`/api/teams/${teamId}/tasks`);
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Team tasks API error:', response.status, error);
@@ -94,7 +94,7 @@ window.TEAMHEAD_API = {
   async getDeveloperTasks(teamId, developerId) {
     try {
       console.log('🔄 Fetching developer tasks for developer:', developerId);
-      const response = await fetch(`/api/teams/${teamId}/tasks/developer/${developerId}`);
+      const response = await apiFetch(`/api/teams/${teamId}/tasks/developer/${developerId}`);
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Developer tasks API error:', response.status, error);
@@ -113,7 +113,7 @@ window.TEAMHEAD_API = {
   async updateTaskStatus(taskId, status) {
     try {
       console.log('🔄 Updating task status:', taskId, status);
-      const response = await fetch(`/api/tasks/${taskId}/status`, {
+      const response = await apiFetch(`/api/tasks/${taskId}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
@@ -141,7 +141,7 @@ window.TEAMHEAD_API = {
   async deleteTask(taskId) {
     try {
       console.log('🔄 Deleting task:', taskId);
-      const response = await fetch(`/api/tasks/${taskId}`, {
+      const response = await apiFetch(`/api/tasks/${taskId}`, {
         method: 'DELETE'
       });
       if (!response.ok) {
@@ -162,7 +162,7 @@ window.TEAMHEAD_API = {
   async getAllProjects() {
     try {
       console.log('🔄 Fetching all projects');
-      const response = await fetch('/api/projects-all');
+      const response = await apiFetch('/api/projects-all');
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Get projects API error:', response.status, error);
@@ -181,7 +181,7 @@ window.TEAMHEAD_API = {
   async getProjectTasks(projectId) {
     try {
       console.log('🔄 Fetching tasks for project:', projectId);
-      const response = await fetch(`/api/projects/${projectId}/tasks`);
+      const response = await apiFetch(`/api/projects/${projectId}/tasks`);
       if (!response.ok) {
         const error = await response.text();
         console.error('❌ Get project tasks API error:', response.status, error);

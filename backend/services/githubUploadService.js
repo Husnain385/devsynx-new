@@ -180,7 +180,11 @@ async function verifyTaskUploadedToGithub(connection, taskId) {
     github_org: task.github_org || settings?.github_org || process.env.GITHUB_ORG || '',
     github_repo: task.github_repo || settings?.github_repo || process.env.GITHUB_REPO || '',
     github_file_path: task.github_file_path || '',
-    github_token: settings?.github_token || process.env.GITHUB_TOKEN || ''
+    github_tokens: [...new Set(
+      [process.env.GITHUB_TOKEN, settings?.github_token]
+        .filter((token) => typeof token === 'string' && token.trim())
+        .map((token) => token.trim())
+    )]
   });
 
   await connection.query(

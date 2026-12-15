@@ -4,7 +4,7 @@ const TEAMS_API = {
   // Get all teams
   async getTeams() {
     try {
-      const response = await fetch('/api/teams');
+      const response = await apiFetch('/api/teams');
       const data = await response.json();
       return Array.isArray(data) ? data : [];
     } catch (err) {
@@ -16,7 +16,7 @@ const TEAMS_API = {
   // Create a new team
   async createTeam(teamData) {
     try {
-      const response = await fetch('/api/create-team', {
+      const response = await apiFetch('/api/create-team', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(teamData)
@@ -31,7 +31,7 @@ const TEAMS_API = {
   // Delete a team
   async deleteTeam(teamId) {
     try {
-      const response = await fetch(`/api/teams/${teamId}`, {
+      const response = await apiFetch(`/api/teams/${teamId}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
       });

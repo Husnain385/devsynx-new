@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="./api-config.js"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1655,7 +1656,7 @@
                     const user = JSON.parse(userStr);
                     console.log('📍 Parsed user:', user);
 
-                    const response = await fetch(`/api/teamhead/${user.email}/dashboard`);
+                    const response = await apiFetch(`/api/teamhead/${user.email}/dashboard`);
                     console.log('📍 API response status:', response.status);
                     
                     if (!response.ok) {
@@ -1685,7 +1686,7 @@
                 setSelectedDeveloper(null);
                 setDeveloperTasks([]);
                 try {
-                    const response = await fetch(`/api/teams/${team.id}/members`);
+                    const response = await apiFetch(`/api/teams/${team.id}/members`);
                     if (!response.ok) throw new Error('Team members API error');
                     
                     const members = await response.json();
@@ -1693,7 +1694,7 @@
                     setTeamMembers(members || []);
 
                     // Fetch team tasks
-                    const tasksResponse = await fetch(`/api/teams/${team.id}/tasks`);
+                    const tasksResponse = await apiFetch(`/api/teams/${team.id}/tasks`);
                     if (tasksResponse.ok) {
                         const tasks = await tasksResponse.json();
                         console.log('📍 Team tasks:', tasks);
@@ -1751,7 +1752,7 @@
                 if (window.confirm(`Are you sure you want to delete task "${taskName}"?`)) {
                     setDeletingTaskId(taskId);
                     try {
-                        const response = await fetch(`/api/tasks/${taskId}`, {
+                        const response = await apiFetch(`/api/tasks/${taskId}`, {
                             method: 'DELETE',
                             headers: { 'Content-Type': 'application/json' }
                         });
@@ -1785,7 +1786,7 @@
                 }
 
                 try {
-                    const response = await fetch(`/api/tasks/${editingTaskId}`, {
+                    const response = await apiFetch(`/api/tasks/${editingTaskId}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
