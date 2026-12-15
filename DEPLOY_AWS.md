@@ -1,5 +1,35 @@
 # AWS deployment
 
+## GitHub Actions OIDC role trust
+
+The `GitHubDevSynxDeployRole` role must trust the GitHub Actions OIDC provider
+and match the subject claim emitted by this repository. GitHub's immutable
+subject format includes the owner and repository IDs, so a trust condition using
+the older `repo:Husnain385/devsynx-new:...` format will reject the workflow.
+
+Update the role's trust relationship to include this statement (merge it with
+any other required statements):
+
+```json
+{
+  "Effect": "Allow",
+  "Principal": {
+    "Federated": "arn:aws:iam::222388410287:oidc-provider/token.actions.githubusercontent.com"
+  },
+  "Action": "sts:AssumeRoleWithWebIdentity",
+  "Condition": {
+    "StringEquals": {
+      "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+      "token.actions.githubusercontent.com:sub": "repo:Husnain385@135443740/devsynx-new@1497526431:ref:refs/heads/main"
+    }
+  }
+}
+```
+
+The `sub` value is specific to the current repository and `main` branch. If the
+repository or its owner is recreated, update the IDs to match the `sub` claim
+shown by the **Debug GitHub OIDC Claims** step in the Actions run.
+
 ## EC2 with MySQL or RDS
 
 1. Install Node.js, Python 3, and MySQL client support on the EC2 instance.
