@@ -1,5 +1,43 @@
 # AWS deployment
 
+## GitHub Actions OIDC
+
+The `build-and-deploy` workflow assumes the
+`GitHubDevSynxDeployRole` IAM role using GitHub's OIDC provider. The role's
+trust relationship must allow this repository's `main` branch to assume it.
+For the AWS account containing the role, configure the following trust policy
+(replace `<AWS_ACCOUNT_ID>` with the account ID used in the role ARN in
+`.github/workflows/deploy.yml`):
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::<AWS_ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+          "token.actions.githubusercontent.com:sub": "repo:Husnain385/devsynx-new:ref:refs/heads/main"
+        }
+      }
+    }
+  ]
+}
+```
+
+The role must also have permission to send and inspect SSM commands for the
+deployment instance. If credential configuration fails with
+`Not authorized to perform sts:AssumeRoleWithWebIdentity`, verify this trust
+relationship in AWS IAM; changing workflow permissions alone cannot grant
+the role permission to trust the GitHub OIDC identity.
+
 ## EC2 with MySQL or RDS
 
 1. Install Node.js, Python 3, and MySQL client support on the EC2 instance.
