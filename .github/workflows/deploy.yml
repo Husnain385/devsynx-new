@@ -1,0 +1,46 @@
+
+name: DevSynx CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        run: |
+          find backend -name "*.js" -not -path "*/node_modules/*" \
+            -exec node --check {} \;
+
+      - name: Build Docker image
+        run: docker build -t devsynx-ci .
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/devsynx-new
+            git pull origin main
+            docker compose up -d --build app
+            sleep 10
+            curl --fail http://localhost:5000/api/health
